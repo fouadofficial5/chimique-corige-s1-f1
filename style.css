@@ -478,3 +478,83 @@ a {
   }
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================================
+   JS Helpers (Premium UX)
+   Add at END of style.css
+   ================================ */
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile nav open state */
+@media (max-width: 900px) {
+  .nav__panel.is-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 20px;
+    left: 20px;
+    padding: 18px;
+    background: rgba(255,255,255,.96);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    gap: 16px;
+    animation: navDrop .35s var(--ease) both;
+  }
+
+  @keyframes navDrop {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .navOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s var(--ease);
+    z-index: 90;
+  }
+
+  .navOverlay.is-on {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-lock {
+    overflow: hidden;
+  }
+}
+
+/* Button press micro-interaction */
+.is-pressed {
+  transform: translateY(0) scale(.99);
+}
