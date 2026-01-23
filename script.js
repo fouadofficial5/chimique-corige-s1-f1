@@ -1,198 +1,255 @@
 /* =========================================================
-   Dar Al Madina – Luxury JavaScript
-   Clean • Mobile-first • Smooth UX
+   Dar Al Madina — Luxury JavaScript (Final)
+   Mobile-first • Clean UX • Premium feel
+   Works with: index.html + style.css (new version)
    ========================================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
+(function () {
+  "use strict";
 
-  /* =====================================================
-     1) YEAR AUTO UPDATE (FOOTER)
-  ===================================================== */
-  const yearEl = document.getElementById("year");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  // ------------------------
+  // Helpers
+  // ------------------------
+  const $  = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
 
-  /* =====================================================
-     2) MOBILE NAV TOGGLE
-  ===================================================== */
-  const navToggle = document.querySelector(".nav__toggle");
-  const navMenu   = document.querySelector(".nav__menu");
+  function formatDateHuman(iso) {
+    // iso: YYYY-MM-DD
+    if (!iso) return "";
+    const [y, m, d] = iso.split("-");
+    if (!y || !m || !d) return iso;
+    return `${d}/${m}/${y}`;
+  }
 
-  if (navToggle && navMenu) {
-    navToggle.addEventListener("click", () => {
-      const expanded = navToggle.getAttribute("aria-expanded") === "true";
-      navToggle.setAttribute("aria-expanded", !expanded);
-      navMenu.classList.toggle("is-open");
-    });
+  function safeText(str) {
+    return String(str || "").trim().replace(/\s+/g, " ");
+  }
 
-    // Close menu on link click (mobile UX)
-    navMenu.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navMenu.classList.remove("is-open");
-        navToggle.setAttribute("aria-expanded", "false");
+  function waLink(phoneDigits, text) {
+    const base = `https://wa.me/${phoneDigits}`;
+    return `${base}?text=${encodeURIComponent(text)}`;
+  }
+
+  // ------------------------
+  // Boot
+  // ------------------------
+  document.addEventListener("DOMContentLoaded", () => {
+    // 1) Footer year
+    const year = $("#year");
+    if (year) year.textContent = String(new Date().getFullYear());
+
+    // 2) Smooth scroll with header offset
+    smoothScrollWithOffset();
+
+    // 3) Scroll reveal (premium)
+    initReveal();
+
+    // 4) Mobile nav (premium)
+    initMobileNav();
+
+    // 5) Quick Booking -> WhatsApp builder
+    initQuickBooking();
+  });
+
+  // ------------------------
+  // Smooth Scroll (offset for sticky header)
+  // ------------------------
+  function smoothScrollWithOffset() {
+    const header = $(".hdr");
+    const headerOffset = () => (header ? Math.round(header.getBoundingClientRect().height) + 14 : 90);
+
+    $$('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", (e) => {
+        const href = a.getAttribute("href");
+        if (!href || href === "#") return;
+        const target = $(href);
+        if (!target) return;
+
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - headerOffset();
+        window.scrollTo({ top, behavior: "smooth" });
       });
     });
   }
 
+  // ------------------------
+  // Reveal (IntersectionObserver)
+  // ------------------------
+  function initReveal() {
+    const items = $$(".sec, .card, .room, .gal__it, .hero__card, .final__inner");
+    if (!items.length) return;
 
-  /* =====================================================
-     3) SMOOTH SCROLL OFFSET (HEADER FIX)
-  ===================================================== */
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener("click", function (e) {
-      const target = document.querySelector(this.getAttribute("href"));
-      if (!target) return;
+    // Add base class (no need to edit HTML)
+    items.forEach((el) => el.classList.add("reveal"));
 
-      e.preventDefault();
-      const headerOffset = 90;
-      const elementPosition = target.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth"
-      });
-    });
-  });
-
-
-  /* =====================================================
-     4) SCROLL REVEAL (LUXURY ANIMATION)
-  ===================================================== */
-  const revealItems = document.querySelectorAll(
-    ".section, .card, .room, .gallery__item, .quote"
-  );
-
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-
-  revealItems.forEach(item => {
-    item.classList.add("reveal");
-    revealObserver.observe(item);
-  });
-
-
-  /* =====================================================
-     5) LANGUAGE SWITCH (AR / EN / FR)
-  ===================================================== */
-
-  const translations = {
-    ar: {
-      nav_rooms: "الغرف والأسعار",
-      nav_restaurant: "المطعم",
-      nav_gallery: "المعرض",
-      nav_location: "الموقع",
-      nav_reviews: "المراجعات",
-      nav_contact: "اتصل بنا",
-      hero_title: "Hôtel Restaurant Dar Al Madina",
-      hero_sub: "إقامة مريحة + مطبخ مغربي",
-      hero_book_whatsapp: "احجز الآن عبر واتساب",
-      final_title: "جاهز للحجز في تنغير؟",
-      final_whatsapp: "حجز عبر واتساب"
-    },
-    en: {
-      nav_rooms: "Rooms & Rates",
-      nav_restaurant: "Restaurant",
-      nav_gallery: "Gallery",
-      nav_location: "Location",
-      nav_reviews: "Reviews",
-      nav_contact: "Contact",
-      hero_title: "Hotel Restaurant Dar Al Madina",
-      hero_sub: "Comfortable stay & Moroccan cuisine",
-      hero_book_whatsapp: "Book via WhatsApp",
-      final_title: "Ready to book in Tinghir?",
-      final_whatsapp: "WhatsApp Booking"
-    },
-    fr: {
-      nav_rooms: "Chambres & Tarifs",
-      nav_restaurant: "Restaurant",
-      nav_gallery: "Galerie",
-      nav_location: "Localisation",
-      nav_reviews: "Avis",
-      nav_contact: "Contact",
-      hero_title: "Hôtel Restaurant Dar Al Madina",
-      hero_sub: "Séjour confortable & cuisine marocaine",
-      hero_book_whatsapp: "Réserver via WhatsApp",
-      final_title: "Prêt à réserver à Tinghir ?",
-      final_whatsapp: "Réservation WhatsApp"
+    // If browser doesn't support observer, show immediately
+    if (!("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("is-visible"));
+      return;
     }
-  };
 
-  const langButtons = document.querySelectorAll(".lang__btn");
-  const translatable = document.querySelectorAll("[data-i18n]");
-
-  function setLanguage(lang) {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-
-    translatable.forEach(el => {
-      const key = el.getAttribute("data-i18n");
-      if (translations[lang][key]) {
-        el.textContent = translations[lang][key];
-      }
-    });
-
-    langButtons.forEach(btn =>
-      btn.classList.toggle("is-active", btn.dataset.lang === lang)
+    const obs = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -10% 0px" }
     );
 
-    localStorage.setItem("siteLang", lang);
+    items.forEach((el) => obs.observe(el));
   }
 
-  const savedLang = localStorage.getItem("siteLang") || "ar";
-  setLanguage(savedLang);
+  // ------------------------
+  // Mobile Nav (clean UX)
+  // ------------------------
+  function initMobileNav() {
+    const toggle = $(".nav__toggle");
+    const panel  = $("#navPanel");
+    if (!toggle || !panel) return;
 
-  langButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      setLanguage(btn.dataset.lang);
+    // Create overlay (for premium UX)
+    const overlay = document.createElement("div");
+    overlay.className = "navOverlay";
+    document.body.appendChild(overlay);
+
+    const open = () => {
+      toggle.setAttribute("aria-expanded", "true");
+      panel.classList.add("is-open");
+      overlay.classList.add("is-on");
+      document.body.classList.add("nav-lock");
+    };
+
+    const close = () => {
+      toggle.setAttribute("aria-expanded", "false");
+      panel.classList.remove("is-open");
+      overlay.classList.remove("is-on");
+      document.body.classList.remove("nav-lock");
+    };
+
+    const isOpen = () => panel.classList.contains("is-open");
+
+    toggle.addEventListener("click", () => {
+      isOpen() ? close() : open();
     });
-  });
 
+    // Close on click outside panel
+    overlay.addEventListener("click", close);
 
-  /* =====================================================
-     6) CONTACT FORM (UX ONLY – SAFE)
-  ===================================================== */
-  const contactForm = document.getElementById("contactForm");
-  if (contactForm) {
-    contactForm.addEventListener("submit", e => {
-      e.preventDefault();
-
-      const name = contactForm.querySelector("#fullName").value.trim();
-      const message = contactForm.querySelector("#message").value.trim();
-
-      if (!name || !message) {
-        alert("المرجو ملء الاسم والرسالة");
-        return;
-      }
-
-      alert("شكراً لك! سيتم التواصل معك قريباً.\n(يفضل واتساب للحجز السريع)");
-      contactForm.reset();
+    // Close on ESC
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen()) close();
     });
-  }
 
-
-  /* =====================================================
-     7) PERFORMANCE: LAZY LOAD BACKUP
-  ===================================================== */
-  const lazyImages = document.querySelectorAll("img[loading='lazy']");
-  if ("IntersectionObserver" in window) {
-    const imgObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          observer.unobserve(entry.target);
-        }
+    // Close when user clicks any nav link on mobile
+    $$(".nav__link", panel).forEach((link) => {
+      link.addEventListener("click", () => {
+        if (window.matchMedia("(max-width: 900px)").matches) close();
       });
     });
-    lazyImages.forEach(img => imgObserver.observe(img));
+
+    // If resizing to desktop, ensure it's clean
+    window.addEventListener("resize", () => {
+      if (!window.matchMedia("(max-width: 900px)").matches) {
+        close();
+      }
+    });
   }
 
-});
+  // ------------------------
+  // Quick Booking (WhatsApp builder)
+  // ------------------------
+  function initQuickBooking() {
+    const inDate  = $("#inDate");
+    const outDate = $("#outDate");
+    const guests  = $("#guests");
+    const room    = $("#roomType");
+    const btn     = $("#qbWhatsApp");
+
+    if (!btn) return;
+
+    const PHONE = "212524832033"; // digits only (WhatsApp)
+    const HOTEL_NAME = "Dar Al Madina (Tinghir)";
+
+    function syncMinDates() {
+      // Set min date as today for check-in
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, "0");
+      const dd = String(today.getDate()).padStart(2, "0");
+      const todayISO = `${yyyy}-${mm}-${dd}`;
+
+      if (inDate && !inDate.min) inDate.min = todayISO;
+      if (outDate && !outDate.min) outDate.min = todayISO;
+    }
+
+    function validateDates() {
+      if (!inDate || !outDate) return true;
+      if (!inDate.value || !outDate.value) return true;
+
+      const a = new Date(inDate.value);
+      const b = new Date(outDate.value);
+
+      // If checkout <= checkin, auto-fix (next day)
+      if (b <= a) {
+        const next = new Date(a);
+        next.setDate(next.getDate() + 1);
+        const yyyy = next.getFullYear();
+        const mm = String(next.getMonth() + 1).padStart(2, "0");
+        const dd = String(next.getDate()).padStart(2, "0");
+        outDate.value = `${yyyy}-${mm}-${dd}`;
+      }
+      return true;
+    }
+
+    function buildMessage() {
+      const ci = inDate ? inDate.value : "";
+      const co = outDate ? outDate.value : "";
+      const g  = guests ? guests.value : "";
+      const r  = room ? room.value : "";
+
+      const parts = [
+        `Hello ${HOTEL_NAME},`,
+        `I would like to book a room.`,
+      ];
+
+      if (ci) parts.push(`Check-in: ${formatDateHuman(ci)}`);
+      if (co) parts.push(`Check-out: ${formatDateHuman(co)}`);
+      if (g)  parts.push(`Guests: ${safeText(g)}`);
+      if (r)  parts.push(`Room: ${safeText(r)}`);
+
+      parts.push(`Please confirm availability and your best rate. Thank you!`);
+
+      return parts.join("\n");
+    }
+
+    function updateWhatsAppLink() {
+      validateDates();
+      const msg = buildMessage();
+      btn.setAttribute("href", waLink(PHONE, msg));
+    }
+
+    // Init
+    syncMinDates();
+    updateWhatsAppLink();
+
+    // Bind changes
+    [inDate, outDate, guests, room].forEach((el) => {
+      if (!el) return;
+      el.addEventListener("change", updateWhatsAppLink);
+      el.addEventListener("input", updateWhatsAppLink);
+    });
+
+    // Soft “press” effect on button click
+    btn.addEventListener("click", () => {
+      btn.classList.add("is-pressed");
+      setTimeout(() => btn.classList.remove("is-pressed"), 220);
+    });
+  }
+
+})();
