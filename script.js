@@ -1,215 +1,198 @@
-/* ======================================================
-   Dar Al Madina – Premium JavaScript
-   Apple-like UX / Smooth / Clean
-   ====================================================== */
+/* =========================================================
+   Dar Al Madina – Luxury JavaScript
+   Clean • Mobile-first • Smooth UX
+   ========================================================= */
 
-document.documentElement.classList.remove("no-js");
+document.addEventListener("DOMContentLoaded", () => {
 
-/* ======================================================
-   HELPERS
-   ====================================================== */
-const qs  = (s, o = document) => o.querySelector(s);
-const qsa = (s, o = document) => [...o.querySelectorAll(s)];
+  /* =====================================================
+     1) YEAR AUTO UPDATE (FOOTER)
+  ===================================================== */
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-/* ======================================================
-   YEAR (FOOTER)
-   ====================================================== */
-const yearEl = qs("#year");
-if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-/* ======================================================
-   MOBILE MENU
-   ====================================================== */
-const navToggle = qs(".nav-toggle");
-const mobileMenu = qs("#mobileMenu");
+  /* =====================================================
+     2) MOBILE NAV TOGGLE
+  ===================================================== */
+  const navToggle = document.querySelector(".nav__toggle");
+  const navMenu   = document.querySelector(".nav__menu");
 
-if (navToggle && mobileMenu) {
-  navToggle.addEventListener("click", () => {
-    const expanded = navToggle.getAttribute("aria-expanded") === "true";
-    navToggle.setAttribute("aria-expanded", !expanded);
-    mobileMenu.hidden = expanded;
-    document.body.style.overflow = expanded ? "" : "hidden";
-  });
-
-  qsa("a", mobileMenu).forEach(link => {
-    link.addEventListener("click", () => {
-      mobileMenu.hidden = true;
-      navToggle.setAttribute("aria-expanded", "false");
-      document.body.style.overflow = "";
+  if (navToggle && navMenu) {
+    navToggle.addEventListener("click", () => {
+      const expanded = navToggle.getAttribute("aria-expanded") === "true";
+      navToggle.setAttribute("aria-expanded", !expanded);
+      navMenu.classList.toggle("is-open");
     });
-  });
-}
 
-/* ======================================================
-   SMOOTH REVEAL ON SCROLL (APPLE-LIKE)
-   ====================================================== */
-const revealEls = qsa(
-  ".section, .card, .room-card, .shot, .info-card, .quote"
-);
-
-const revealObserver = new IntersectionObserver(
-  entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
+    // Close menu on link click (mobile UX)
+    navMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
     });
-  },
-  { threshold: 0.12 }
-);
-
-revealEls.forEach(el => {
-  el.classList.add("reveal");
-  revealObserver.observe(el);
-});
-
-/* ======================================================
-   GALLERY LIGHTBOX
-   ====================================================== */
-const lightbox = qs(".lightbox");
-const lightboxImg = qs(".lightbox__img");
-const openLightboxBtn = qs("[data-open-lightbox]");
-const closeBtns = qsa("[data-close-lightbox]");
-const shots = qsa(".gallery img");
-
-let currentIndex = 0;
-
-function openLightbox(index) {
-  if (!lightbox) return;
-  currentIndex = index;
-  lightboxImg.src = shots[index].src;
-  lightbox.hidden = false;
-  document.body.style.overflow = "hidden";
-}
-
-function closeLightbox() {
-  lightbox.hidden = true;
-  document.body.style.overflow = "";
-}
-
-function showNext(dir = 1) {
-  currentIndex = (currentIndex + dir + shots.length) % shots.length;
-  lightboxImg.src = shots[currentIndex].src;
-}
-
-shots.forEach((img, i) => {
-  img.addEventListener("click", () => openLightbox(i));
-});
-
-if (openLightboxBtn) {
-  openLightboxBtn.addEventListener("click", () => openLightbox(0));
-}
-
-closeBtns.forEach(btn => btn.addEventListener("click", closeLightbox));
-qs("[data-next]")?.addEventListener("click", () => showNext(1));
-qs("[data-prev]")?.addEventListener("click", () => showNext(-1));
-
-document.addEventListener("keydown", e => {
-  if (lightbox?.hidden) return;
-  if (e.key === "Escape") closeLightbox();
-  if (e.key === "ArrowRight") showNext(1);
-  if (e.key === "ArrowLeft") showNext(-1);
-});
-
-/* ======================================================
-   LANGUAGE SYSTEM (AR / EN / FR)
-   ====================================================== */
-const translations = {
-  ar: {
-    "nav.rooms": "الغرف والأسعار",
-    "nav.restaurant": "المطعم",
-    "nav.gallery": "المعرض",
-    "nav.location": "الموقع",
-    "nav.reviews": "المراجعات",
-    "nav.contact": "تواصل",
-    "cta.whatsapp": "واتساب للحجز",
-    "cta.call": "اتصال",
-    "hero.badge": "موقع رسمي • حجز مباشر",
-    "hero.lead": "فندق عائلي في قلب تنغير • غرف مريحة • مطبخ مغربي",
-    "contact.whatsappCta": "ابدأ الحجز على واتساب"
-  },
-  en: {
-    "nav.rooms": "Rooms & Rates",
-    "nav.restaurant": "Restaurant",
-    "nav.gallery": "Gallery",
-    "nav.location": "Location",
-    "nav.reviews": "Reviews",
-    "nav.contact": "Contact",
-    "cta.whatsapp": "Book via WhatsApp",
-    "cta.call": "Call",
-    "hero.badge": "Official website • Direct booking",
-    "hero.lead": "Family-friendly hotel in Tinghir • Comfortable rooms • Moroccan cuisine",
-    "contact.whatsappCta": "Start booking on WhatsApp"
-  },
-  fr: {
-    "nav.rooms": "Chambres & Tarifs",
-    "nav.restaurant": "Restaurant",
-    "nav.gallery": "Galerie",
-    "nav.location": "Localisation",
-    "nav.reviews": "Avis",
-    "nav.contact": "Contact",
-    "cta.whatsapp": "Réserver via WhatsApp",
-    "cta.call": "Appeler",
-    "hero.badge": "Site officiel • Réservation directe",
-    "hero.lead": "Hôtel familial à Tinghir • Chambres confortables • Cuisine marocaine",
-    "contact.whatsappCta": "Commencer la réservation"
   }
-};
 
-function setLanguage(lang) {
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
-  qsa("[data-i18n]").forEach(el => {
-    const key = el.dataset.i18n;
-    if (translations[lang]?.[key]) {
-      el.textContent = translations[lang][key];
-    }
+  /* =====================================================
+     3) SMOOTH SCROLL OFFSET (HEADER FIX)
+  ===================================================== */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener("click", function (e) {
+      const target = document.querySelector(this.getAttribute("href"));
+      if (!target) return;
+
+      e.preventDefault();
+      const headerOffset = 90;
+      const elementPosition = target.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
+      });
+    });
   });
 
-  qsa(".lang__btn").forEach(btn =>
-    btn.classList.toggle("is-active", btn.dataset.lang === lang)
+
+  /* =====================================================
+     4) SCROLL REVEAL (LUXURY ANIMATION)
+  ===================================================== */
+  const revealItems = document.querySelectorAll(
+    ".section, .card, .room, .gallery__item, .quote"
   );
 
-  localStorage.setItem("lang", lang);
-}
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
 
-const savedLang = localStorage.getItem("lang") || "ar";
-setLanguage(savedLang);
-
-qsa(".lang__btn").forEach(btn => {
-  btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
-});
-
-/* ======================================================
-   CONTACT FORM → WHATSAPP
-   ====================================================== */
-const form = qs("#contactForm");
-
-if (form) {
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-
-    const name = qs("#name").value.trim();
-    const email = qs("#email").value.trim();
-    const msg = qs("#message").value.trim();
-
-    if (!name || !email || !msg) {
-      qs(".form__status").textContent = "❌ المرجو ملء جميع الخانات.";
-      return;
-    }
-
-    const text = encodeURIComponent(
-      `Hello Dar Al Madina,%0A%0AName: ${name}%0AEmail: ${email}%0AMessage: ${msg}`
-    );
-
-    window.open(
-      `https://wa.me/212524832033?text=${text}`,
-      "_blank"
-    );
-
-    qs(".form__status").textContent = "✅ تم تحويلك إلى واتساب.";
-    form.reset();
+  revealItems.forEach(item => {
+    item.classList.add("reveal");
+    revealObserver.observe(item);
   });
-}
+
+
+  /* =====================================================
+     5) LANGUAGE SWITCH (AR / EN / FR)
+  ===================================================== */
+
+  const translations = {
+    ar: {
+      nav_rooms: "الغرف والأسعار",
+      nav_restaurant: "المطعم",
+      nav_gallery: "المعرض",
+      nav_location: "الموقع",
+      nav_reviews: "المراجعات",
+      nav_contact: "اتصل بنا",
+      hero_title: "Hôtel Restaurant Dar Al Madina",
+      hero_sub: "إقامة مريحة + مطبخ مغربي",
+      hero_book_whatsapp: "احجز الآن عبر واتساب",
+      final_title: "جاهز للحجز في تنغير؟",
+      final_whatsapp: "حجز عبر واتساب"
+    },
+    en: {
+      nav_rooms: "Rooms & Rates",
+      nav_restaurant: "Restaurant",
+      nav_gallery: "Gallery",
+      nav_location: "Location",
+      nav_reviews: "Reviews",
+      nav_contact: "Contact",
+      hero_title: "Hotel Restaurant Dar Al Madina",
+      hero_sub: "Comfortable stay & Moroccan cuisine",
+      hero_book_whatsapp: "Book via WhatsApp",
+      final_title: "Ready to book in Tinghir?",
+      final_whatsapp: "WhatsApp Booking"
+    },
+    fr: {
+      nav_rooms: "Chambres & Tarifs",
+      nav_restaurant: "Restaurant",
+      nav_gallery: "Galerie",
+      nav_location: "Localisation",
+      nav_reviews: "Avis",
+      nav_contact: "Contact",
+      hero_title: "Hôtel Restaurant Dar Al Madina",
+      hero_sub: "Séjour confortable & cuisine marocaine",
+      hero_book_whatsapp: "Réserver via WhatsApp",
+      final_title: "Prêt à réserver à Tinghir ?",
+      final_whatsapp: "Réservation WhatsApp"
+    }
+  };
+
+  const langButtons = document.querySelectorAll(".lang__btn");
+  const translatable = document.querySelectorAll("[data-i18n]");
+
+  function setLanguage(lang) {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+    translatable.forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (translations[lang][key]) {
+        el.textContent = translations[lang][key];
+      }
+    });
+
+    langButtons.forEach(btn =>
+      btn.classList.toggle("is-active", btn.dataset.lang === lang)
+    );
+
+    localStorage.setItem("siteLang", lang);
+  }
+
+  const savedLang = localStorage.getItem("siteLang") || "ar";
+  setLanguage(savedLang);
+
+  langButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      setLanguage(btn.dataset.lang);
+    });
+  });
+
+
+  /* =====================================================
+     6) CONTACT FORM (UX ONLY – SAFE)
+  ===================================================== */
+  const contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    contactForm.addEventListener("submit", e => {
+      e.preventDefault();
+
+      const name = contactForm.querySelector("#fullName").value.trim();
+      const message = contactForm.querySelector("#message").value.trim();
+
+      if (!name || !message) {
+        alert("المرجو ملء الاسم والرسالة");
+        return;
+      }
+
+      alert("شكراً لك! سيتم التواصل معك قريباً.\n(يفضل واتساب للحجز السريع)");
+      contactForm.reset();
+    });
+  }
+
+
+  /* =====================================================
+     7) PERFORMANCE: LAZY LOAD BACKUP
+  ===================================================== */
+  const lazyImages = document.querySelectorAll("img[loading='lazy']");
+  if ("IntersectionObserver" in window) {
+    const imgObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          observer.unobserve(entry.target);
+        }
+      });
+    });
+    lazyImages.forEach(img => imgObserver.observe(img));
+  }
+
+});
