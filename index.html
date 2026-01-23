@@ -1,162 +1,675 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Correction Chimie - 1BAC Expérimental</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0B0B" />
+  <title>Hôtel Restaurant Dar Al Madina – Tinghir | الموقع الرسمي</title>
+  <meta name="description" content="الموقع الرسمي لـ Hôtel Restaurant Dar Al Madina – Tinghir. غرف مريحة + مطعم مغربي + موقع ممتاز قرب منطقة تودغا. احجز مباشرة عبر واتساب أو الاتصال." />
+  <meta name="robots" content="index,follow" />
 
-<style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
-  body {
-    background: linear-gradient(135deg,#e6f1ff,#ffffff);
-    color:#222;
-    overflow-x:hidden;
-    padding-bottom:100px;
-  }
+  <!-- Open Graph -->
+  <meta property="og:title" content="Hôtel Restaurant Dar Al Madina – Tinghir | Official Website" />
+  <meta property="og:description" content="Book direct via WhatsApp/Call • Comfortable rooms • Moroccan cuisine • Great access to Todra area." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.trvl-media.com/lodging/24000000/23160000/23153700/23153649/fb23ec1f.jpg?impolicy=resizecrop&ra=fit&rw=1200" />
 
-  header {
-    background:linear-gradient(90deg,#0b64d6,#66b3ff);
-    color:white;
-    text-align:center;
-    padding:25px 10px;
-    box-shadow:0 5px 15px rgba(0,0,0,0.2);
-    animation: fadeSlide 1.5s ease;
-  }
+  <!-- Favicons (ضع ملفاتك لاحقاً إن أحببت) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A8%3C/text%3E%3C/svg%3E">
 
-  h1 { font-size:28px; letter-spacing:1px; margin-bottom:5px; }
-  h2 { color:#0b64d6; margin-top:20px; font-size:22px; }
-  h3 { color:#333; margin-top:10px; font-size:18px; }
+  <!-- Fonts (نظيفة وApple-like) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  section {
-    width:90%;
-    max-width:900px;
-    background:#fff;
-    margin:30px auto;
-    padding:25px 30px;
-    border-radius:12px;
-    box-shadow:0 4px 20px rgba(0,0,0,0.1);
-    animation: fadeIn 1.2s ease;
-  }
+  <!-- CSS سيأتي لاحقاً (style.css) -->
+  <link rel="stylesheet" href="style.css" />
 
-  p { margin:8px 0; line-height:1.6; }
-  .result { background:#f0f7ff; padding:8px 12px; border-left:4px solid #0b64d6; border-radius:6px; margin:6px 0; }
-
-  footer {
-    text-align:center;
-    color:#555;
-    margin-top:50px;
-    font-size:14px;
+  <!-- بيانات منظمة (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Hotel",
+    "name": "Hôtel Restaurant Dar Al Madina",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Boulevard Mohamed V",
+      "addressLocality": "Tinghir",
+      "addressCountry": "MA"
+    },
+    "telephone": "+212 5248-32033",
+    "url": "https://www.daralmadinatinghir.com/",
+    "sameAs": [
+      "https://www.facebook.com/daralmadina.tinghir.7/",
+      "https://www.facebook.com/p/Dar-Al-madina-100067774967600/"
+    ]
   }
-
-  /* Animation */
-  @keyframes fadeIn {
-    from { opacity:0; transform:translateY(40px); }
-    to { opacity:1; transform:translateY(0); }
-  }
-  @keyframes fadeSlide {
-    from { opacity:0; transform:translateY(-20px); }
-    to { opacity:1; transform:translateY(0); }
-  }
-
-  /* Print mode */
-  @media print {
-    header { background:#0b64d6; color:white; box-shadow:none; }
-    section { box-shadow:none; }
-    body { background:white; }
-    footer { display:none; }
-  }
-
-  /* Floating button */
-  #printBtn {
-    position:fixed;
-    bottom:25px;
-    right:25px;
-    background:#0b64d6;
-    color:white;
-    border:none;
-    border-radius:50px;
-    padding:14px 20px;
-    font-weight:bold;
-    font-size:15px;
-    cursor:pointer;
-    box-shadow:0 5px 15px rgba(0,0,0,0.2);
-    transition:all .3s;
-    animation:pulse 2s infinite;
-  }
-  #printBtn:hover { background:#084ca3; transform:scale(1.05); }
-  @keyframes pulse {
-    0% { box-shadow:0 0 0 0 rgba(11,100,214,0.4); }
-    70% { box-shadow:0 0 0 15px rgba(11,100,214,0); }
-    100% { box-shadow:0 0 0 0 rgba(11,100,214,0); }
-  }
-</style>
+  </script>
 </head>
 
-<body>
+<body class="no-js">
+  <!-- خلفية ناعمة (تدار بالـ CSS لاحقاً) -->
+  <div class="bg-noise" aria-hidden="true"></div>
 
-<header>
-  <h1>Correction complète du devoir de Chimie 🧪</h1>
-  <p>Année scolaire 2025 / 2026 — Lycée Moulay Baamrane — fouadofficial5</p>
-</header>
+  <!-- شريط علوي -->
+  <header class="topbar" id="top">
+    <div class="container topbar__inner">
+      <a class="brand" href="#top" aria-label="Dar Al Madina Home">
+        <span class="brand__mark" aria-hidden="true">DAR</span>
+        <span class="brand__text">
+          <span class="brand__name">Dar Al Madina</span>
+          <span class="brand__sub" data-i18n="brand.sub">Hôtel Restaurant • Tinghir</span>
+        </span>
+      </a>
 
-<section>
-  <h2>Exercice 1 : Grandeurs liées à la quantité de matière</h2>
-  <div class="result"><b>M</b> = 176 g/mol</div>
-  <div class="result"><b>n</b> = 2,84×10⁻³ mol</div>
-  <div class="result"><b>N</b> = 1,71×10²¹ molécules</div>
-  <div class="result"><b>C</b> = 0,071 mol·L⁻¹</div>
-  <div class="result"><b>Cm</b> = 12,5 g/L</div>
-  <div class="result"><b>C’</b> = 0,0237 mol·L⁻¹</div>
-  <div class="result"><b>V<sub>eau</sub></b> = 80 mL</div>
-</section>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__link" href="#rooms" data-i18n="nav.rooms">الغرف والأسعار</a>
+        <a class="nav__link" href="#restaurant" data-i18n="nav.restaurant">المطعم</a>
+        <a class="nav__link" href="#gallery" data-i18n="nav.gallery">المعرض</a>
+        <a class="nav__link" href="#location" data-i18n="nav.location">الموقع</a>
+        <a class="nav__link" href="#reviews" data-i18n="nav.reviews">المراجعات</a>
+        <a class="nav__link" href="#contact" data-i18n="nav.contact">تواصل</a>
+      </nav>
 
-<section>
-  <h2>Exercice 2</h2>
-  <h3>Fer :</h3>
-  <div class="result">n = 0,1 mol</div>
-  <div class="result">N = 6,02×10²² atomes</div>
+      <div class="actions">
+        <!-- Language Switch -->
+        <div class="lang" role="group" aria-label="Language switcher">
+          <button class="lang__btn is-active" data-lang="ar" type="button">AR</button>
+          <button class="lang__btn" data-lang="en" type="button">EN</button>
+          <button class="lang__btn" data-lang="fr" type="button">FR</button>
+        </div>
 
-  <h3>Éthanol :</h3>
-  <div class="result">m = 184 g ; n = 4 mol</div>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
 
-  <h3>Oxygène gazeux :</h3>
-  <div class="result">d = 1,1 ; n = 9,58×10⁻³ mol ; Vₘ = 22,4 L/mol ; P = 29,2 kPa</div>
-</section>
+        <a class="cta cta--ghost" href="tel:+212524832033">
+          <span data-i18n="cta.call">اتصال</span>
+        </a>
+        <a class="cta" id="ctaWhatsAppTop" href="https://wa.me/212524832033?text=Bonjour%20Dar%20Al%20Madina%2C%20je%20voudrais%20r%C3%A9server%20une%20chambre.%20%F0%9F%8F%A8" target="_blank" rel="noopener">
+          <span data-i18n="cta.whatsapp">واتساب للحجز</span>
+        </a>
+      </div>
+    </div>
 
-<section>
-  <h2>Exercice 3</h2>
-  <h3>Zinc :</h3>
-  <div class="result">n = 0,154 mol ; N = 9,27×10²² atomes</div>
+    <!-- Mobile Menu -->
+    <div class="mobile" id="mobileMenu" hidden>
+      <div class="container mobile__inner">
+        <a class="mobile__link" href="#rooms" data-i18n="nav.rooms">الغرف والأسعار</a>
+        <a class="mobile__link" href="#restaurant" data-i18n="nav.restaurant">المطعم</a>
+        <a class="mobile__link" href="#gallery" data-i18n="nav.gallery">المعرض</a>
+        <a class="mobile__link" href="#location" data-i18n="nav.location">الموقع</a>
+        <a class="mobile__link" href="#reviews" data-i18n="nav.reviews">المراجعات</a>
+        <a class="mobile__link" href="#contact" data-i18n="nav.contact">تواصل</a>
 
-  <h3>Octane :</h3>
-  <div class="result">n = 1,23 mol (m = 140,6 g)</div>
+        <div class="mobile__cta">
+          <a class="cta cta--ghost" href="tel:+212524832033"><span data-i18n="cta.call">اتصال</span></a>
+          <a class="cta" href="https://wa.me/212524832033?text=Hello%20Dar%20Al%20Madina%2C%20I%20want%20to%20book%20a%20room.%20%F0%9F%8F%A8" target="_blank" rel="noopener">
+            <span data-i18n="cta.whatsapp">واتساب للحجز</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
 
-  <h3>O₂ dans cylindre :</h3>
-  <div class="result">n = 8,18×10⁻² mol ; P = 1,01×10⁵ Pa</div>
-</section>
+  <!-- HERO -->
+  <main>
+    <section class="hero" aria-label="Hero">
+      <div class="hero__media" aria-hidden="true">
+        <!-- صورة قوية (يمكن تغييرها لاحقاً) -->
+        <img
+          src="https://images.trvl-media.com/lodging/24000000/23160000/23153700/23153649/fb23ec1f.jpg?impolicy=resizecrop&ra=fit&rw=1600"
+          alt=""
+          loading="eager"
+          decoding="async"
+        />
+        <div class="hero__overlay"></div>
+      </div>
 
-<footer>
-  © 2025 – Réalisé par <b>Fouad Kassi</b> | FOKA AI Assistance ⚡
-</footer>
+      <div class="container hero__content">
+        <div class="hero__badge">
+          <span class="dot"></span>
+          <span data-i18n="hero.badge">موقع رسمي • حجز مباشر</span>
+        </div>
 
-<button id="printBtn">🖨️ Print / Save PDF</button>
+        <h1 class="hero__title">
+          <span class="kicker" data-i18n="hero.kicker">Hôtel Restaurant</span>
+          Dar Al Madina
+          <span class="place">Tinghir</span>
+        </h1>
 
-<script>
-  // Animation du bouton d'impression
-  document.getElementById("printBtn").addEventListener("click", () => {
-    window.print();
-  });
+        <p class="hero__lead" data-i18n="hero.lead">
+          فندق عائلي في قلب تنغير • غرف مريحة • مطبخ مغربي • وصول ممتاز لاستكشاف منطقة تودغا.
+        </p>
 
-  // Effet d’apparition en défilement
-  const sections = document.querySelectorAll("section");
-  const appear = () => {
-    sections.forEach(sec=>{
-      const pos = sec.getBoundingClientRect().top;
-      if(pos < window.innerHeight - 100) sec.style.animation = "fadeIn 1s forwards";
-    });
-  };
-  window.addEventListener("scroll", appear);
-</script>
+        <div class="hero__meta">
+          <div class="meta-card">
+            <div class="meta-card__label" data-i18n="hero.meta.ratingLabel">التقييم</div>
+            <div class="meta-card__value">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span class="score">8.0+</span>
+            </div>
+            <div class="meta-card__hint" data-i18n="hero.meta.ratingHint">حسب مواقع الحجز العالمية</div>
+          </div>
 
+          <div class="meta-card">
+            <div class="meta-card__label" data-i18n="hero.meta.locationLabel">الموقع</div>
+            <div class="meta-card__value" data-i18n="hero.meta.locationValue">Boulevard Mohamed V، تنغير</div>
+            <div class="meta-card__hint" data-i18n="hero.meta.locationHint">قريب من Todra Gorge</div>
+          </div>
+
+          <div class="meta-card">
+            <div class="meta-card__label" data-i18n="hero.meta.directLabel">حجز مباشر</div>
+            <div class="meta-card__value" data-i18n="hero.meta.directValue">أفضل تواصل + مرونة</div>
+            <div class="meta-card__hint" data-i18n="hero.meta.directHint">واتساب / اتصال</div>
+          </div>
+        </div>
+
+        <div class="hero__cta">
+          <a class="cta cta--xl" href="https://wa.me/212524832033?text=Salam%20Dar%20Al%20Madina%2C%20bghit%20n7جز%20غرفة%20(التواريخ%3A%20____%20إلى%20____)%20%F0%9F%8F%A8" target="_blank" rel="noopener">
+            <span data-i18n="hero.cta.whatsapp">احجز عبر واتساب</span>
+          </a>
+          <a class="cta cta--xl cta--ghost" href="tel:+212524832033">
+            <span data-i18n="hero.cta.call">اتصل الآن</span>
+          </a>
+          <a class="cta cta--xl cta--soft" href="#rooms">
+            <span data-i18n="hero.cta.explore">شاهد الغرف والأسعار</span>
+          </a>
+        </div>
+
+        <div class="hero__trust" aria-label="Trust badges">
+          <div class="pill" data-i18n="trust.family">مناسب للعائلات</div>
+          <div class="pill" data-i18n="trust.clean">نظافة وراحة</div>
+          <div class="pill" data-i18n="trust.food">مطعم ومأكولات مغربية</div>
+          <div class="pill" data-i18n="trust.access">موقع ممتاز للاستكشاف</div>
+        </div>
+
+        <a class="scroll-indicator" href="#about" aria-label="Scroll">
+          <span data-i18n="hero.scroll">انزل للأسفل</span>
+          <i aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- ABOUT / SELLING POINTS -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" data-i18n="about.title">تجربة إقامة بسيطة… لكن مريحة وذكية</h2>
+          <p class="section__subtitle" data-i18n="about.subtitle">
+            هدفنا: نوفر لك نوم هادئ، أكل مغربي لذيذ، وخطوة قريبة من أجمل أماكن تنغير وتودغا.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3 class="card__title" data-i18n="about.c1.title">في قلب تنغير</h3>
+            <p class="card__text" data-i18n="about.c1.text">
+              موقع عملي على Boulevard Mohamed V لتكون قريب من الخدمات، والمشي، والتنقل.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 class="card__title" data-i18n="about.c2.title">غرف مريحة</h3>
+            <p class="card__text" data-i18n="about.c2.text">
+              تكييف/حمّام خاص/واي فاي… كل الأساسيات التي تحتاجها لإقامة مريحة.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 class="card__title" data-i18n="about.c3.title">مطعم مغربي</h3>
+            <p class="card__text" data-i18n="about.c3.text">
+              أطباق مغربية محلية مناسبة للعائلات والضيوف الأجانب مع جلسات لطيفة.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOMS -->
+    <section class="section section--alt" id="rooms">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" data-i18n="rooms.title">Rooms & Rates</h2>
+          <p class="section__subtitle" data-i18n="rooms.subtitle">
+            الأسعار تختلف حسب التواريخ والتوفر. راسلنا على واتساب لنرسل لك السعر النهائي بسرعة.
+          </p>
+        </div>
+
+        <div class="rooms">
+          <article class="room-card">
+            <div class="room-card__media">
+              <img src="https://images.trvl-media.com/lodging/24000000/23160000/23153700/23153649/545f6621.jpg?h=800&impolicy=fcrop&quality=medium&w=1200" alt="Standard Double Room" loading="lazy" decoding="async" />
+            </div>
+            <div class="room-card__body">
+              <h3 class="room-card__title" data-i18n="rooms.standard.title">Standard Double</h3>
+              <p class="room-card__desc" data-i18n="rooms.standard.desc">مثالية لزوجين • راحة ونوم هادئ • حمّام خاص.</p>
+              <ul class="room-card__list">
+                <li data-i18n="rooms.points.p1">Wi-Fi مجاني</li>
+                <li data-i18n="rooms.points.p2">تكييف</li>
+                <li data-i18n="rooms.points.p3">حمّام خاص</li>
+              </ul>
+              <div class="room-card__foot">
+                <div class="price">
+                  <span class="price__label" data-i18n="rooms.price.label">السعر</span>
+                  <span class="price__value" data-i18n="rooms.price.value">حسب التواريخ</span>
+                </div>
+                <a class="cta" href="https://wa.me/212524832033?text=Hello%20Dar%20Al%20Madina%2C%20I%20want%20to%20book%20a%20Standard%20Double%20(room)%20from%20____%20to%20____.%20Please%20send%20me%20the%20price.%20%F0%9F%8F%A8" target="_blank" rel="noopener">
+                  <span data-i18n="rooms.cta">اطلب السعر على واتساب</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="room-card">
+            <div class="room-card__media">
+              <img src="https://images.trvl-media.com/lodging/24000000/23160000/23153700/23153649/w1000h666x0y9-ea117f18.jpg?impolicy=resizecrop&ra=fit&rw=1200" alt="Deluxe Room" loading="lazy" decoding="async" />
+            </div>
+            <div class="room-card__body">
+              <h3 class="room-card__title" data-i18n="rooms.deluxe.title">Deluxe</h3>
+              <p class="room-card__desc" data-i18n="rooms.deluxe.desc">مساحة أفضل + تفاصيل مريحة • مناسبة لإقامة أطول.</p>
+              <ul class="room-card__list">
+                <li data-i18n="rooms.points.p1">Wi-Fi مجاني</li>
+                <li data-i18n="rooms.points.p2">تكييف</li>
+                <li data-i18n="rooms.points.p4">خدمة يومية</li>
+              </ul>
+              <div class="room-card__foot">
+                <div class="price">
+                  <span class="price__label" data-i18n="rooms.price.label">السعر</span>
+                  <span class="price__value" data-i18n="rooms.price.value">حسب التواريخ</span>
+                </div>
+                <a class="cta" href="https://wa.me/212524832033?text=Bonjour%20Dar%20Al%20Madina%2C%20je%20souhaite%20r%C3%A9server%20une%20chambre%20Deluxe%20du%20____%20au%20____.%20Pouvez-vous%20m%E2%80%99envoyer%20le%20tarif%20%3F%20%F0%9F%8F%A8" target="_blank" rel="noopener">
+                  <span data-i18n="rooms.cta">اطلب السعر على واتساب</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="room-card">
+            <div class="room-card__media">
+              <img src="https://images.trvl-media.com/lodging/24000000/23160000/23153700/23153649/c07ecf02.jpg?impolicy=resizecrop&ra=fit&rw=1200" alt="Family Room" loading="lazy" decoding="async" />
+            </div>
+            <div class="room-card__body">
+              <h3 class="room-card__title" data-i18n="rooms.family.title">Family</h3>
+              <p class="room-card__desc" data-i18n="rooms.family.desc">مناسبة للعائلات • أسِرّة متعددة حسب الطلب والتوفر.</p>
+              <ul class="room-card__list">
+                <li data-i18n="rooms.points.p1">Wi-Fi مجاني</li>
+                <li data-i18n="rooms.points.p5">غرف عائلية</li>
+                <li data-i18n="rooms.points.p6">موقع عملي</li>
+              </ul>
+              <div class="room-card__foot">
+                <div class="price">
+                  <span class="price__label" data-i18n="rooms.price.label">السعر</span>
+                  <span class="price__value" data-i18n="rooms.price.value">حسب التواريخ</span>
+                </div>
+                <a class="cta" href="https://wa.me/212524832033?text=Salam%20Dar%20Al%20Madina%2C%20bghina%20Family%20Room%20(عدد%20الأشخاص%3A%20__)%20من%20____%20إلى%20____.%20شحال%20الثمن%3F%20%F0%9F%8F%A8" target="_blank" rel="noopener">
+                  <span data-i18n="rooms.cta">اطلب السعر على واتساب</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="room-card">
+            <div class="room-card__media">
+              <img src="https://images.trvl-media.com/lodging/24000000/23160000/23153700/23153649/0d45f3ec.jpg?impolicy=resizecrop&ra=fit&rw=1200" alt="Triple / Quad Options" loading="lazy" decoding="async" />
+            </div>
+            <div class="room-card__body">
+              <h3 class="room-card__title" data-i18n="rooms.group.title">Triple / Quadruple</h3>
+              <p class="room-card__desc" data-i18n="rooms.group.desc">للأصدقاء أو العائلة • خيارات 3 أو 4 أشخاص حسب التوفر.</p>
+              <ul class="room-card__list">
+                <li data-i18n="rooms.points.p1">Wi-Fi مجاني</li>
+                <li data-i18n="rooms.points.p2">تكييف</li>
+                <li data-i18n="rooms.points.p7">قريبة من تودغا</li>
+              </ul>
+              <div class="room-card__foot">
+                <div class="price">
+                  <span class="price__label" data-i18n="rooms.price.label">السعر</span>
+                  <span class="price__value" data-i18n="rooms.price.value">حسب التواريخ</span>
+                </div>
+                <a class="cta" href="https://wa.me/212524832033?text=Hello%20Dar%20Al%20Madina%2C%20need%20a%20Triple%20or%20Quad%20room%20from%20____%20to%20____.%20How%20much%3F%20%F0%9F%8F%A8" target="_blank" rel="noopener">
+                  <span data-i18n="rooms.cta">اطلب السعر على واتساب</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="note">
+          <p data-i18n="rooms.note">
+            💡 أرسل لنا: (التاريخ + عدد الأشخاص + نوع الغرفة) وسنرد عليك بسرعة.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESTAURANT -->
+    <section class="section" id="restaurant">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" data-i18n="rest.title">Restaurant</h2>
+          <p class="section__subtitle" data-i18n="rest.subtitle">
+            أطباق مغربية ومحلية بجلسة مريحة — مناسبة للعائلات والضيوف الأجانب.
+          </p>
+        </div>
+
+        <div class="split">
+          <div class="split__media">
+            <img src="https://images.trvl-media.com/lodging/24000000/23160000/23153700/23153649/0804bc15.jpg?impolicy=resizecrop&ra=fit&rw=1200" alt="Restaurant ambience" loading="lazy" decoding="async" />
+          </div>
+          <div class="split__content">
+            <h3 class="h3" data-i18n="rest.h3">Moroccan cuisine, served with care</h3>
+            <p class="p" data-i18n="rest.p1">
+              فطور محلي، أطباق تقليدية، وخيارات بسيطة لمن يريد وجبة دافئة بعد يوم طويل في تودغا.
+            </p>
+
+            <div class="features">
+              <div class="feature" data-i18n="rest.f1">🍽️ أكل مغربي محلي</div>
+              <div class="feature" data-i18n="rest.f2">☕ فطور (حسب العرض)</div>
+              <div class="feature" data-i18n="rest.f3">👨‍👩‍👧‍👦 مناسب للعائلات</div>
+              <div class="feature" data-i18n="rest.f4">🌙 أجواء هادئة</div>
+            </div>
+
+            <!-- Menu PDF (اختياري): ضع رابط PDF هنا لاحقاً -->
+            <div class="menu-box">
+              <div class="menu-box__top">
+                <span class="tag" data-i18n="rest.menu.tag">اختياري</span>
+                <strong data-i18n="rest.menu.title">Menu PDF</strong>
+              </div>
+              <p class="p" data-i18n="rest.menu.desc">إذا كان لديك لائحة الأطباق PDF، نضيفها هنا للتحميل.</p>
+              <a class="cta cta--ghost" href="#" aria-disabled="true" onclick="return false;">
+                <span data-i18n="rest.menu.btn">تحميل Menu (PDF)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section section--alt" id="gallery">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" data-i18n="gallery.title">Gallery</h2>
+          <p class="section__subtitle" data-i18n="gallery.subtitle">
+            لمحات من الفندق وتنغير وتودغا — صور مختارة.
+          </p>
+        </div>
+
+        <div class="gallery">
+          <!-- صور الفندق (مصادر عامة) -->
+          <figure class="shot">
+            <img src="https://images.trvl-media.com/lodging/24000000/23160000/23153700/23153649/fb23ec1f.jpg?impolicy=resizecrop&ra=fit&rw=1200" alt="Dar Al Madina – dining area" loading="lazy" decoding="async">
+          </figure>
+          <figure class="shot">
+            <img src="https://images.trvl-media.com/lodging/24000000/23160000/23153700/23153649/545f6621.jpg?h=800&impolicy=fcrop&quality=medium&w=1200" alt="Dar Al Madina – room" loading="lazy" decoding="async">
+          </figure>
+          <figure class="shot">
+            <img src="https://images.trvl-media.com/lodging/24000000/23160000/23153700/23153649/w1000h666x0y9-ea117f18.jpg?impolicy=resizecrop&ra=fit&rw=1200" alt="Dar Al Madina – twin beds" loading="lazy" decoding="async">
+          </figure>
+          <figure class="shot">
+            <img src="https://images.trvl-media.com/lodging/24000000/23160000/23153700/23153649/0804bc15.jpg?impolicy=resizecrop&ra=fit&rw=1200" alt="Dar Al Madina – restaurant" loading="lazy" decoding="async">
+          </figure>
+          <figure class="shot">
+            <img src="https://images.trvl-media.com/lodging/24000000/23160000/23153700/23153649/0d45f3ec.jpg?impolicy=resizecrop&ra=fit&rw=1200" alt="View from Tinghir area" loading="lazy" decoding="async">
+          </figure>
+
+          <!-- صور المنطقة (تودغا/تنغير) -->
+          <figure class="shot">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Todgha_Gorge.jpg" alt="Todgha Gorge – Tinghir" loading="lazy" decoding="async">
+          </figure>
+          <figure class="shot">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/The_Todgha_Gorges.jpg" alt="Todgha Gorges – Tinghir" loading="lazy" decoding="async">
+          </figure>
+          <figure class="shot">
+            <img src="https://images.trvl-media.com/lodging/24000000/23160000/23153700/23153649/c07ecf02.jpg?impolicy=resizecrop&ra=fit&rw=1200" alt="Palm oasis view" loading="lazy" decoding="async">
+          </figure>
+          <figure class="shot">
+            <img src="https://images.trvl-media.com/lodging/24000000/23160000/23153700/23153649/c07ecf02.jpg?impolicy=resizecrop&ra=fit&rw=1200" alt="Tinghir scenery" loading="lazy" decoding="async">
+          </figure>
+          <figure class="shot">
+            <img src="https://images.trvl-media.com/lodging/24000000/23160000/23153700/23153649/c07ecf02.jpg?impolicy=resizecrop&ra=fit&rw=1200" alt="Morocco nature" loading="lazy" decoding="async">
+          </figure>
+        </div>
+
+        <div class="gallery__actions">
+          <button class="cta cta--ghost" type="button" data-open-lightbox>
+            <span data-i18n="gallery.open">عرض الصور بشكل كامل</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lightbox (JS سيُفعِّله لاحقاً) -->
+      <div class="lightbox" hidden aria-hidden="true">
+        <div class="lightbox__backdrop" data-close-lightbox></div>
+        <div class="lightbox__dialog" role="dialog" aria-modal="true" aria-label="Gallery viewer">
+          <button class="lightbox__close" type="button" data-close-lightbox aria-label="Close">×</button>
+          <img class="lightbox__img" src="" alt="" />
+          <div class="lightbox__nav">
+            <button type="button" class="lightbox__btn" data-prev aria-label="Previous">‹</button>
+            <button type="button" class="lightbox__btn" data-next aria-label="Next">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="section" id="location">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" data-i18n="loc.title">Location</h2>
+          <p class="section__subtitle" data-i18n="loc.subtitle">
+            Boulevard Mohamed V، تنغير — نقطة ممتازة للانطلاق نحو Todra Gorge.
+          </p>
+        </div>
+
+        <div class="location">
+          <div class="location__map">
+            <!-- Google Maps Embed (بدون API key) -->
+            <iframe
+              title="Google Map"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Hotel%20Restaurant%20Dar%20Al%20Madina%20Tinghir&output=embed">
+            </iframe>
+          </div>
+
+          <div class="location__info">
+            <div class="info-card">
+              <h3 class="h3" data-i18n="loc.h3">How to reach</h3>
+              <ul class="steps">
+                <li data-i18n="loc.s1">🚕 من محطة الطاكسي/النقل داخل تنغير: اطلب “Dar Al Madina – Av/Boulevard Mohamed V”.</li>
+                <li data-i18n="loc.s2">🧭 قريب من خدمات المدينة، وسهل للوصول نحو طريق تودغا.</li>
+                <li data-i18n="loc.s3">🧳 إذا احتجت مساعدة: اتصل بنا وسنرشدك خطوة بخطوة.</li>
+              </ul>
+
+              <div class="contact-mini">
+                <a class="cta cta--ghost" href="tel:+212524832033"><span data-i18n="cta.call">اتصال</span></a>
+                <a class="cta" href="https://wa.me/212524832033?text=Hello%20Dar%20Al%20Madina%2C%20can%20you%20share%20the%20best%20way%20to%20reach%20the%20hotel%3F%20%F0%9F%9A%95" target="_blank" rel="noopener"><span data-i18n="cta.whatsapp">واتساب</span></a>
+              </div>
+
+              <p class="muted">
+                <span data-i18n="loc.addressLabel">العنوان:</span>
+                <strong> Boulevard Mohamed V, Tinghir</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section section--alt" id="reviews">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" data-i18n="rev.title">Reviews</h2>
+          <p class="section__subtitle" data-i18n="rev.subtitle">
+            لزيادة الثقة: اقتباسات قصيرة + روابط للمراجعات على Google/Booking.
+          </p>
+        </div>
+
+        <div class="quotes">
+          <figure class="quote">
+            <blockquote data-i18n="rev.q1">“طاقم لطيف ومتعاون، المكان مناسب للاستكشاف، والفطور جميل.”</blockquote>
+            <figcaption data-i18n="rev.src1">— ضيف (مراجعة مختصرة)</figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote data-i18n="rev.q2">“موقع عملي في تنغير وقريب من تودغا… إقامة مريحة.”</blockquote>
+            <figcaption data-i18n="rev.src2">— ضيف (مراجعة مختصرة)</figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote data-i18n="rev.q3">“أكل جيد وأجواء مغربية… قيمة ممتازة مقابل السعر.”</blockquote>
+            <figcaption data-i18n="rev.src3">— ضيف (مراجعة مختصرة)</figcaption>
+          </figure>
+        </div>
+
+        <div class="review-actions">
+          <!-- ضع روابط Google / Booking الحقيقية لاحقاً (أو أعطني الرابطين وسأثبتهم) -->
+          <a class="cta cta--ghost" href="#" aria-disabled="true" onclick="return false;">
+            <span data-i18n="rev.google">شاهد المراجعات على Google</span>
+          </a>
+          <a class="cta cta--ghost" href="#" aria-disabled="true" onclick="return false;">
+            <span data-i18n="rev.booking">شاهد المراجعات على Booking</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" data-i18n="contact.title">Contact</h2>
+          <p class="section__subtitle" data-i18n="contact.subtitle">
+            راسلنا مباشرة للحجز أو للاستفسار. الرد سريع على واتساب.
+          </p>
+        </div>
+
+        <div class="contact">
+          <div class="contact__left">
+            <div class="info-card info-card--dark">
+              <h3 class="h3" data-i18n="contact.cardTitle">Direct booking</h3>
+
+              <div class="info-row">
+                <div class="label" data-i18n="contact.phone">الهاتف</div>
+                <a class="value" href="tel:+212524832033">+212 5248-32033</a>
+              </div>
+
+              <div class="info-row">
+                <div class="label">WhatsApp</div>
+                <a class="value" href="https://wa.me/212524832033?text=Hello%20Dar%20Al%20Madina%2C%20I%20want%20to%20book%20a%20room.%20Dates%3A%20____%20to%20____%20%F0%9F%8F%A8" target="_blank" rel="noopener">wa.me/212524832033</a>
+              </div>
+
+              <div class="info-row">
+                <div class="label" data-i18n="contact.address">العنوان</div>
+                <div class="value">Boulevard Mohamed V, Tinghir</div>
+              </div>
+
+              <div class="social">
+                <a class="social__link" href="https://www.facebook.com/daralmadina.tinghir.7/" target="_blank" rel="noopener" aria-label="Facebook">
+                  Facebook
+                </a>
+                <a class="social__link" href="https://www.facebook.com/p/Dar-Al-madina-100067774967600/" target="_blank" rel="noopener" aria-label="Facebook Page">
+                  Facebook (Page)
+                </a>
+                <!-- Instagram (وجدته كحساب عام، تحقق منه قبل الاعتماد النهائي) -->
+                <a class="social__link" href="https://www.instagram.com/darlmadina/" target="_blank" rel="noopener" aria-label="Instagram">
+                  Instagram
+                </a>
+              </div>
+
+              <div class="contact__cta">
+                <a class="cta cta--xl" href="https://wa.me/212524832033?text=Salam%20Dar%20Al%20Madina%2C%20bghit%20n7جز%20غرفة.%20(التاريخ%3A%20____%20إلى%20____)%20(عدد%20الأشخاص%3A%20__).%20%F0%9F%8F%A8" target="_blank" rel="noopener">
+                  <span data-i18n="contact.whatsappCta">ابدأ الحجز على واتساب</span>
+                </a>
+                <a class="cta cta--xl cta--ghost" href="tel:+212524832033">
+                  <span data-i18n="contact.callCta">اتصل بنا</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact__right">
+            <form class="form" id="contactForm" novalidate>
+              <div class="form__row">
+                <label class="form__label" for="name" data-i18n="form.name">الاسم</label>
+                <input class="form__input" id="name" name="name" type="text" autocomplete="name" placeholder="..." required />
+              </div>
+
+              <div class="form__row">
+                <label class="form__label" for="email" data-i18n="form.email">الإيميل</label>
+                <input class="form__input" id="email" name="email" type="email" autocomplete="email" placeholder="name@email.com" required />
+              </div>
+
+              <div class="form__row">
+                <label class="form__label" for="message" data-i18n="form.msg">رسالتك</label>
+                <textarea class="form__textarea" id="message" name="message" rows="6" placeholder="Dates • Guests • Room type ..." required></textarea>
+              </div>
+
+              <div class="form__actions">
+                <button class="cta cta--xl" type="submit">
+                  <span data-i18n="form.submit">إرسال</span>
+                </button>
+                <p class="form__hint" data-i18n="form.hint">
+                  هذا الفورم يمكن ربطه لاحقاً بإيميل/Netlify Forms. حالياً JS سيحوّل الرسالة إلى واتساب (في المرحلة القادمة).
+                </p>
+              </div>
+
+              <div class="form__status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__left">
+          <div class="brand brand--footer">
+            <span class="brand__mark" aria-hidden="true">DAR</span>
+            <span class="brand__text">
+              <span class="brand__name">Dar Al Madina</span>
+              <span class="brand__sub" data-i18n="brand.sub">Hôtel Restaurant • Tinghir</span>
+            </span>
+          </div>
+
+          <p class="footer__note" data-i18n="footer.note">
+            الموقع الرسمي — للحجز المباشر عبر واتساب أو الاتصال.
+          </p>
+
+          <div class="footer__mini">
+            <a href="tel:+212524832033">+212 5248-32033</a>
+            <span class="sep">•</span>
+            <span>Boulevard Mohamed V, Tinghir</span>
+          </div>
+        </div>
+
+        <div class="footer__right">
+          <a class="footer__link" href="#rooms" data-i18n="nav.rooms">الغرف والأسعار</a>
+          <a class="footer__link" href="#restaurant" data-i18n="nav.restaurant">المطعم</a>
+          <a class="footer__link" href="#gallery" data-i18n="nav.gallery">المعرض</a>
+          <a class="footer__link" href="#location" data-i18n="nav.location">الموقع</a>
+          <a class="footer__link" href="#contact" data-i18n="nav.contact">تواصل</a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <div class="container footer__bottomInner">
+          <span>© <span id="year"></span> Dar Al Madina. All rights reserved.</span>
+          <a class="to-top" href="#top" data-i18n="footer.top">رجوع للأعلى</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- JS سيأتي لاحقاً (script.js) -->
+  <script src="script.js" defer></script>
+
+  <noscript>
+    <style>
+      .no-js .mobile { display: none !important; }
+      .no-js .lightbox { display: none !important; }
+    </style>
+  </noscript>
 </body>
 </html>
